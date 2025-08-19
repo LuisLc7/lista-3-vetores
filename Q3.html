@@ -1,0 +1,80 @@
+<script>
+
+
+const valores = [2, 7, 4, 9, 12, 15, 8, 3, 6, 11, 14, 1, 10, 5, 13];
+
+console.log("Valores lidos: " + valores.join(" "));
+console.log("");
+
+
+let P = [];
+let I = [];
+
+
+function exibirELimpar(vetor, tipo) {
+    console.log(`${tipo}: ${vetor.join(" ")}`);
+    return [];
+}
+
+
+for (let i = 0; i < valores.length; i++) {
+    const valor = valores[i];
+    
+    if (valor % 2 === 0) { 
+        P.push(valor);
+        if (P.length === 5) {
+            P = exibirELimpar(P, "P");
+        }
+    } else {
+        I.push(valor);
+        if (I.length === 5) {
+            I = exibirELimpar(I, "I");
+        }
+    }
+}
+
+
+console.log("");
+console.log("Restante:");
+if (P.length > 0) {
+    console.log(`P: ${P.join(" ")}`);
+}
+if (I.length > 0) {
+    console.log(`I: ${I.join(" ")}`);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>

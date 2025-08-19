@@ -1,0 +1,124 @@
+<script>
+
+// Inicializar vetores para poltronas (0 = livre, 1 = ocupada)
+let janela = Array(24).fill(0);
+let corredor = Array(24).fill(0);
+
+let opcao = 0;
+
+do {
+    console.log("\n=== SISTEMA DE ÔNIBUS ===");
+    console.log("1. Vender passagem");
+    console.log("2. Mostrar mapa de ocupação");
+    console.log("3. Encerrar");
+    
+    opcao = parseInt(prompt("Digite a opção:"));
+    
+    if (opcao === 1) {
+      
+       
+        const totalOcupadas = janela.filter(x => x === 1).length + corredor.filter(x => x === 1).length;
+        
+        if (totalOcupadas === 48) {
+            console.log("Ônibus lotado!");
+            continue;
+        }
+        
+        const tipo = parseInt(prompt("Escolha:\n1. Janela\n2. Corredor"));
+        
+        if (tipo !== 1 && tipo !== 2) {
+            console.log("Opção inválida!");
+            continue;
+        }
+        
+        const numero = parseInt(prompt("Número da poltrona (1-24):"));
+        
+        if (numero < 1 || numero > 24) {
+            console.log("Poltrona inválida!");
+            continue;
+        }
+        
+        const indice = numero - 1;
+        
+        if (tipo === 1) {
+         
+            if (janela[indice] === 0) {
+                janela[indice] = 1;
+                console.log("Venda efetivada! Poltrona da janela ocupada.");
+            } else {
+                console.log("Poltrona ocupada!");
+            }
+        } else {
+           
+            if (corredor[indice] === 0) {
+                corredor[indice] = 1;
+                console.log("Venda efetivada! Poltrona do corredor ocupada.");
+            } else {
+                console.log("Poltrona ocupada!");
+            }
+        }
+    } 
+    else if (opcao === 2) {
+    
+        console.log("\n=== MAPA DE OCUPAÇÃO ===");
+        console.log("        Janela    Corredor");
+        console.log("        --------  --------");
+        
+        for (let i = 0; i < 24; i++) {
+            const num = (i + 1).toString().padStart(2, ' ');
+            const jan = janela[i] === 1 ? "X" : "O";
+            const cor = corredor[i] === 1 ? "X" : "O";
+            
+            console.log(`Poltrona ${num}:   ${jan}         ${cor}`);
+        }
+        
+      
+        const ocupadasJanela = janela.filter(x => x === 1).length;
+        const ocupadasCorredor = corredor.filter(x => x === 1).length;
+        const totalOcupadas = ocupadasJanela + ocupadasCorredor;
+        const livres = 48 - totalOcupadas;
+        
+        console.log(`\nPoltronas ocupadas: ${totalOcupadas}`);
+        console.log(`Poltronas livres: ${livres}`);
+    } 
+    else if (opcao === 3) {
+        console.log("Sistema encerrado.");
+    } 
+    else {
+        console.log("Opção inválida!");
+    }
+} while (opcao !== 3);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+</script>

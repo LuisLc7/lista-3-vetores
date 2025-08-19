@@ -1,0 +1,101 @@
+<script>
+
+
+// Vetores para armazenar códigos de contas e saldos
+const codigos = [1001, 1002, 1003, 1004, 1005, 1006, 1007, 1008, 1009, 1010];
+const saldos = [1500.00, 2300.50, 850.75, 4200.00, 325.25, 5600.00, 125.50, 3800.75, 950.00, 2700.25];
+
+console.log("=== SISTEMA BANCÁRIO ===");
+console.log("Contas cadastradas:");
+
+for (let i = 0; i < codigos.length; i++) {
+    console.log(`Conta ${codigos[i]}: R$ ${saldos[i].toFixed(2)}`);
+}
+
+let opcao = 0;
+
+do {
+    console.log("\n1. Efetuar depósito");
+    console.log("2. Efetuar saque");
+    console.log("3. Consultar ativo bancário");
+    console.log("4. Finalizar");
+    
+    opcao = parseInt(prompt("Digite a opção:"));
+    
+    if (opcao === 1) {
+        // DEPÓSITO
+        const codigo = parseInt(prompt("Código da conta:"));
+        let encontrada = false;
+        
+        for (let i = 0; i < codigos.length; i++) {
+            if (codigos[i] === codigo) {
+                encontrada = true;
+                const valor = parseFloat(prompt("Valor do depósito:"));
+                
+                if (valor > 0) {
+                    saldos[i] += valor;
+                    console.log(`Depósito realizado! Novo saldo: R$ ${saldos[i].toFixed(2)}`);
+                } else {
+                    console.log("Valor inválido!");
+                }
+                break;
+            }
+        }
+        
+        if (!encontrada) {
+            console.log("Conta não encontrada!");
+        }
+    } 
+    else if (opcao === 2) {
+        // SAQUE
+        const codigo = parseInt(prompt("Código da conta:"));
+        let encontrada = false;
+        
+        for (let i = 0; i < codigos.length; i++) {
+            if (codigos[i] === codigo) {
+                encontrada = true;
+                const valor = parseFloat(prompt("Valor do saque:"));
+                
+                if (valor > 0 && valor <= saldos[i]) {
+                    saldos[i] -= valor;
+                    console.log(`Saque realizado! Novo saldo: R$ ${saldos[i].toFixed(2)}`);
+                } else if (valor > saldos[i]) {
+                    console.log("Saldo insuficiente!");
+                } else {
+                    console.log("Valor inválido!");
+                }
+                break;
+            }
+        }
+        
+        if (!encontrada) {
+            console.log("Conta não encontrada!");
+        }
+    } 
+    else if (opcao === 3) {
+        // ATIVO BANCÁRIO
+        let total = 0;
+        for (let i = 0; i < saldos.length; i++) {
+            total += saldos[i];
+        }
+        console.log(`Ativo bancário total: R$ ${total.toFixed(2)}`);
+    } 
+    else if (opcao === 4) {
+        console.log("Sistema encerrado.");
+    } 
+    else {
+        console.log("Opção inválida!");
+    }
+} while (opcao !== 4);
+
+
+
+
+
+
+
+
+
+
+
+</script>
